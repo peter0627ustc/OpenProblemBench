@@ -1,0 +1,13 @@
+solver,judge,closed_votes
+GPT-6.1-Sol,GLM-5.3,16
+GPT-6.1-Sol,Qwen3.8-Max,15
+GPT-6.1-Sol,Kimi-K3,17
+DeepSeek-Flash,GLM-5.3,11
+DeepSeek-Flash,Qwen3.8-Max,11
+DeepSeek-Flash,Kimi-K3,13
+GLM-5.3,GLM-5.3,9
+GLM-5.3,Qwen3.8-Max,3
+GLM-5.3,Kimi-K3,12
+Kimi-K3,GLM-5.3,1
+Kimi-K3,Qwen3.8-Max,3
+Kimi-K3,Kimi-K3,7

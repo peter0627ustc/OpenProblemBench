@@ -1,22 +1,47 @@
 # OpenProblemBench
 
-Problem statements for **OpenProblemBench: Benchmarking AI on Open Problems in the Foundational Theoretical Sciences**.
+**Version v0.3.0 | Released 2026-12-11**
 
-**Version: v0.2.0 · Released: 2026-10-27**
+OpenProblemBench contains 81 literature-grounded open problems in mathematics and theoretical physics. Each task gives the research context, a self-contained problem statement, and references.
 
-OpenProblemBench contains 77 literature-grounded research problems in mathematics and theoretical physics. Each problem provides research context, a self-contained statement, and references. These statements support assessments of AI systems on research questions extending beyond established knowledge.
-
-## Contents
+## Benchmark
 
 | Discipline | Problems |
 |---|---:|
-| Mathematics | 42 |
-| Theoretical physics | 35 |
-| Total | 77 |
+| Mathematics | 43 |
+| Theoretical physics | 38 |
+| Total | 81 |
 
-Each problem has its own folder under [`problems/`](problems/), containing a single `README.md`. Existing identifiers are retained to preserve correspondence with earlier versions and the manuscript. Five retired identifiers are omitted and are not reassigned; the numbering therefore has gaps. The descriptions specify the assumptions and requirements against which proposed solutions should be assessed.
+Each task is stored as a README under [problems/](problems/). Cite the benchmark version when reporting results. See the [changelog](CHANGELOG.md) for changes to the problem set.
 
-Version v0.2.0 refreshes all retained statements and removes five problems. See the [changelog](CHANGELOG.md) for the retired identifiers. Cite or record the dataset version when reporting an evaluation, because statement changes can affect the interpretation of earlier results.
+## Evaluation results
+
+Four solvers ran on all 81 tasks in the web-enabled Codex/Harbor harness. Three judges independently assessed each of the 324 submissions. The solve rate is the share of the 81 tasks on which all three judges voted closed. The research-value column averages the judges' 1–5 ratings, giving each problem equal weight.
+
+| Solver | Unanimously closed | Solve rate | Mean research value |
+|---|---:|---:|---:|
+| GPT-6.1-Sol | 14 | 17.3% | 1.71 |
+| DeepSeek-Flash | 8 | 9.9% | 2.02 |
+| GLM-5.3 | 3 | 3.7% | 1.66 |
+| Kimi-K3 | 1 | 1.2% | 1.69 |
+
+The panel agreed on closure for 26 submissions across 15 distinct problems. In 27 submissions (8.3%), one or two judges voted closed.
+
+| Solver | GLM-5.3 closed votes | Qwen3.8-Max closed votes | Kimi-K3 closed votes |
+|---|---:|---:|---:|
+| GPT-6.1-Sol | 16 | 15 | 17 |
+| DeepSeek-Flash | 11 | 11 | 13 |
+| GLM-5.3 | 9 | 3 | 12 |
+| Kimi-K3 | 1 | 3 | 7 |
+
+Download the [solver summary](results/solver_summary.csv), [solver-by-judge counts](results/solver_judge_matrix.csv), and [list of unanimously closed submissions](results/unanimous_closures.csv).
+
+## Solver and judge protocol
+
+- [Solver instruction](protocol/solver-instruction.md)
+- [Judge instruction](protocol/review-instruction.md)
+- [Judge prompt](protocol/review-prompt.md)
+- [Open research referee skill](protocol/open-research-referee/SKILL.md) with its [supporting files](protocol/open-research-referee/)
 
 ## Problem index
 
@@ -28,7 +53,6 @@ Version v0.2.0 refreshes all retained statements and removes five problems. See 
 | [ORB-MATH-04](problems/ORB-MATH-04/README.md) | Quillen's conjecture $Q_n$: are all projective modules over the localization of a regular local ring at a regular parameter free? |
 | [ORB-MATH-05](problems/ORB-MATH-05/README.md) | Binary Goldbach conjecture: is every even integer greater than 2 a sum of two primes? |
 | [ORB-MATH-06](problems/ORB-MATH-06/README.md) | The Gorenstein bimodule conjecture: is a finite-dimensional algebra selfinjective exactly when its regular bimodule is Gorenstein projective? |
-| [ORB-MATH-07](problems/ORB-MATH-07/README.md) | Iitaka's subadditivity conjecture for the logarithmic Kodaira dimension |
 | [ORB-MATH-08](problems/ORB-MATH-08/README.md) | The Tate conjecture for divisors on surfaces over a finite field in Kahn's affine-open reformulation |
 | [ORB-MATH-09](problems/ORB-MATH-09/README.md) | The motivic t-structure conjecture: existence of a non-degenerate tensor- and realization-compatible t-structure on Voevodsky's category of geometric motives |
 | [ORB-MATH-10](problems/ORB-MATH-10/README.md) | Arithmetic nature of the odd Riemann zeta values: irrationality of $\zeta(2m+1)$ for $m\geq 2$ |
@@ -39,7 +63,6 @@ Version v0.2.0 refreshes all retained statements and removes five problems. See 
 | [ORB-MATH-15](problems/ORB-MATH-15/README.md) | The 11/8-conjecture (Matsumoto): $b_2\ge\frac{11}{8}\|\sigma\|$ for closed smooth spin 4-manifolds |
 | [ORB-MATH-16](problems/ORB-MATH-16/README.md) | The generalized Chern conjecture: is the Euler characteristic an obstruction to flat structures on closed aspherical manifolds? |
 | [ORB-MATH-17](problems/ORB-MATH-17/README.md) | The optimal universal constant in linear lower bounds for the crossing number of composite knots |
-| [ORB-MATH-18](problems/ORB-MATH-18/README.md) | The planar embedding conjecture: constant-distortion embeddings of planar graph metrics into $L_1$ |
 | [ORB-MATH-19](problems/ORB-MATH-19/README.md) | The Collatz (3n+1) conjecture, equivalently the nonvanishing of the arrival coefficients in Masetti's iterative functional equation |
 | [ORB-MATH-20](problems/ORB-MATH-20/README.md) | Bilinear Bochner–Riesz means: the $\delta=0$ bilinear disc multiplier in one dimension and the $L^2\times L^\infty\to L^2$ smoothness threshold in higher dimensions |
 | [ORB-MATH-21](problems/ORB-MATH-21/README.md) | Exact value of the univalent Bloch–Landau constant $U$ |
@@ -64,12 +87,14 @@ Version v0.2.0 refreshes all retained statements and removes five problems. See 
 | [ORB-MATH-43](problems/ORB-MATH-43/README.md) | Existence of a polynomial pivot rule for the simplex method (the combinatorial core of Smale's Problem 9) |
 | [ORB-MATH-44](problems/ORB-MATH-44/README.md) | The 4/3-Conjecture for the Integrality Gap of the Subtour (Held–Karp) Relaxation of the Metric Traveling Salesman Problem |
 | [ORB-MATH-45](problems/ORB-MATH-45/README.md) | Schalekamp–Williamson–van Zuylen conjecture: is the integrality gap of the subtour LP attained on half-integral vertices? |
+| [ORB-MATH-83](problems/ORB-MATH-83/README.md) | Exact value of the Bloch constants for planar harmonic mappings |
+| [ORB-MATH-85](problems/ORB-MATH-85/README.md) | Hammersley's program for the existence of critical exponents of two-dimensional self-avoiding walks: worm super-multiplicativity, two-layer slab asymptotics, and ratio-of-ratios decay |
+| [ORB-MATH-86](problems/ORB-MATH-86/README.md) | The generalized Ritt problem: computing the essential prime components of a radical differential ideal |
 | [ORB-PHYS-47](problems/ORB-PHYS-47/README.md) | Rigorous, assumption-free equivalence of the two contour prescriptions in superstring perturbation theory (low spacetime dimensions, stub-free intermediate-state sums, and controlled integral interchanges) |
 | [ORB-PHYS-48](problems/ORB-PHYS-48/README.md) | Coexistence of infinite $+$ and $-$ clusters in the Ising model on the square matching lattice $\mathbb{Z}_*^2$ for all subcritical temperatures |
 | [ORB-PHYS-49](problems/ORB-PHYS-49/README.md) | Symmetry algebra underlying the transfer-matrix degeneracies of the eight-vertex model at elliptic roots of unity |
 | [ORB-PHYS-50](problems/ORB-PHYS-50/README.md) | Finite non-Abelian gluing variety and the classification of directly empirically significant regional gauge symmetries in Yang–Mills theory |
 | [ORB-PHYS-51](problems/ORB-PHYS-51/README.md) | A fault-tolerance threshold theorem for adiabatic quantum computation under simultaneous decoherence and control errors |
-| [ORB-PHYS-52](problems/ORB-PHYS-52/README.md) | Almost-everywhere classical simulation of quantum query algorithms: the quantum analogue of average-case derandomization of query algorithms (Aaronson–Ambainis simulation conjecture) |
 | [ORB-PHYS-53](problems/ORB-PHYS-53/README.md) | Is the quantum capacity of a general quantum channel uncomputable? |
 | [ORB-PHYS-54](problems/ORB-PHYS-54/README.md) | Scheme-independent quark-gluon decomposition of the nucleon mass in QCD and the physical role of the trace anomaly |
 | [ORB-PHYS-56](problems/ORB-PHYS-56/README.md) | Exact fixed-magnetization partition functions and Helmholtz fluctuation-induced forces beyond one dimension and beyond the Gaussian fixed point |
@@ -99,3 +124,7 @@ Version v0.2.0 refreshes all retained statements and removes five problems. See 
 | [ORB-PHYS-80](problems/ORB-PHYS-80/README.md) | Fermionic sum sides for $\mathcal{W}_r$ minimal-model characters and $r$-cylindric partition generating functions at ranks $r\geq 4$ |
 | [ORB-PHYS-81](problems/ORB-PHYS-81/README.md) | Explicit fermionic-type character formulas for Feigin–Stoyanovsky type subspaces of standard $\mathfrak{sl}(\ell+1,\mathbb{C})^{\sim}$-modules in rank $\ell\geq 3$ |
 | [ORB-PHYS-82](problems/ORB-PHYS-82/README.md) | Integrality of singular values of the generalized lambda function $\Lambda_k=W_{[k,2,1]}$ in the excluded regime $\delta=\gcd(k,N)>1$ with $3\mid\delta$ or $N/\delta$ a prime power |
+| [ORB-PHYS-87](problems/ORB-PHYS-87/README.md) | Whether the coherent channel-discrimination bias $p_s^{\rm coh}(\mathcal{N}^0,\mathcal{N}^1)-\tfrac{1}{2}$ is a metric on the space of quantum channels |
+| [ORB-PHYS-88](problems/ORB-PHYS-88/README.md) | Rigorous verification of the Yang–Baxter equation for the elliptic R-matrix of the XX spin chain in a staggered magnetic field |
+| [ORB-PHYS-89](problems/ORB-PHYS-89/README.md) | Completing the exact solution of the one-dimensional $J_1$–$J_2$ frustrated Potts chain: subleading transfer-matrix spectrum, correlation-level status of the field-driven mapping, and noninteger $q$ |
+| [ORB-PHYS-90](problems/ORB-PHYS-90/README.md) | Direct derivation of the surface–corner scaling function $\Theta_{s,c}(x)$ and rigorous proof of the series–CFT identity for the critical Ising rectangle |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open-Research-Referee"
+  short_description: "Check research answers and assess scientific value"
+  default_prompt: "Use $open-research-referee to assess this solution to an open research problem. Run scientific review, research-value assessment, or both as requested. Report the confirmed subproblem resolution rate as a solved/total fraction, without a percentage, and a separate status of closed, partial, still-open or incomplete. When assessing research value, give one definite integer score from 1 to 5. For each assessed part, separately report A confidence or B confidence from 1 to 5 with a brief reason. Write a Markdown report with the evidence, literature comparison, suitable journal fit and material uncertainty."

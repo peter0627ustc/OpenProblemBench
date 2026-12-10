@@ -1,0 +1,5 @@
+solver,problems,unanimous_closures,solve_rate_percent,split_decisions,mean_research_value
+GPT-6.1-Sol,81,14,17.28,4,1.71
+DeepSeek-Flash,81,8,9.88,7,2.02
+GLM-5.3,81,3,3.70,10,1.66
+Kimi-K3,81,1,1.23,6,1.69
