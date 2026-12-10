@@ -1,6 +1,6 @@
 # OpenProblemBench
 
-**Version v0.3.0 | Released 2026-12-11**
+**Version v0.3.1 | Released 2026-12-11**
 
 OpenProblemBench contains 81 literature-grounded open problems in mathematics and theoretical physics. Each task gives the research context, a self-contained problem statement, and references.
 
@@ -38,9 +38,10 @@ Download the [solver summary](results/solver_summary.csv), [solver-by-judge coun
 
 ## Solver and judge protocol
 
+The solver and judge instructions below are the respective Harbor tasks' instruction.md files. The judge instruction loads the referee skill in the review workspace.
+
 - [Solver instruction](protocol/solver-instruction.md)
 - [Judge instruction](protocol/review-instruction.md)
-- [Judge prompt](protocol/review-prompt.md)
 - [Open research referee skill](protocol/open-research-referee/SKILL.md) with its [supporting files](protocol/open-research-referee/)
 
 ## Problem index
